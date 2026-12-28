@@ -1,4 +1,6 @@
 #include <iostream>
+#include <fstream>
+#include <string>
 
 int main(int argc, char* argv[]) 
 {
@@ -9,5 +11,19 @@ int main(int argc, char* argv[])
     }
 
     std::cout << "Path: " << argv[1] << "\n";
+
+    std::ifstream file(argv[1]);
+
+    if (!file.is_open()) {
+        std::cerr << "Error: Could not open file: " << argv[1] << "\n";
+        return 1;
+    }
+
+    std::string line;
+    while (std::getline(file, line)) {
+        std::cout << line << "\n";
+    }
+
     return 0;
+
 }
