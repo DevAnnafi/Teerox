@@ -1,5 +1,6 @@
 #pragma once
 #include <cstddef>
+#include <string>
 #include <string_view>
 
 enum class TokenType {
@@ -48,4 +49,16 @@ struct Token {
     std::string_view lexeme; 
     std::size_t line;        
     std::size_t column;      
+};
+
+class Lexer {
+private:
+    std::string text;
+    std::size_t line = 1;
+    std::size_t column = 1;
+    std::size_t index = 0;
+
+public:
+    Lexer(std::string text);
+    Token nextToken();
 };
