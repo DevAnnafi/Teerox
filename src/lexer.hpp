@@ -19,7 +19,6 @@ enum class TokenType {
     STAR,
     SLASH,
     MODULO,
-
     ASSIGN,
 
     EQ,
